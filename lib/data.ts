@@ -42,12 +42,9 @@ const fallbackProjects: Project[] = [
     title_uz: "Central Park Tower",
     title_en: "Central Park Tower",
     title_ru: "Central Park Tower",
-    description_uz:
-      "Yangi zamonaviy kvartira va ofis binosi markaziy park yonida.",
-    description_en:
-      "A modern residential and office tower next to the central park.",
-    description_ru:
-      "Современный жилой и офисный комплекс рядом с центральным парком.",
+    description_uz: "Yangi zamonaviy kvartira va ofis binosi markaziy park yonida.",
+    description_en: "A modern residential and office tower next to the central park.",
+    description_ru: "Современный жилой и офисный комплекс рядом с центральным парком.",
     status: "under_construction",
     completion_percent: 65,
     price_from: 120000,
@@ -75,10 +72,8 @@ const fallbackProjects: Project[] = [
     title_en: "Riverfront Residence",
     title_ru: "Riverfront Residence",
     description_uz: "Daryo bo‘yida qulay va hashamatli yashash maydoni.",
-    description_en:
-      "A luxurious riverfront living destination with premium amenities.",
-    description_ru:
-      "Роскошный жилой комплекс на берегу реки с премиальными удобствами.",
+    description_en: "A luxurious riverfront living destination with premium amenities.",
+    description_ru: "Роскошный жилой комплекс на берегу реки с премиальными удобствами.",
     status: "planned",
     completion_percent: 35,
     price_from: 98000,
@@ -107,8 +102,7 @@ const fallbackProjects: Project[] = [
     title_ru: "Business Hub Plaza",
     description_uz: "Zamonaviy tijorat markazi kichik biznes va ofislar uchun.",
     description_en: "A modern business plaza tailored for offices and retail.",
-    description_ru:
-      "Современный коммерческий центр для офисов и розничной торговли.",
+    description_ru: "Современный коммерческий центр для офисов и розничной торговли.",
     status: "completed",
     completion_percent: 100,
     price_from: 175000,
@@ -219,15 +213,13 @@ const fallbackNewsArticles: NewsArticle[] = [
     title_en: "New district launches",
     title_ru: "Новый район открыт",
     excerpt_uz: "Yangi tuman infratuzilmasi va uy-joy loyihalari boshlanmoqda.",
-    excerpt_en:
-      "The new district infrastructure and housing projects are underway.",
+    excerpt_en: "The new district infrastructure and housing projects are underway.",
     excerpt_ru: "В новом районе начинаются проекты инфраструктуры и жилья.",
     content_uz:
       "Yangi tuman keng ko‘lamli infratuzilmaga ega bo‘lib, zamonaviy loyihalarni taqdim etadi.",
     content_en:
       "The new district offers large-scale infrastructure and modern development projects.",
-    content_ru:
-      "Новый район предлагает масштабную инфраструктуру и современные проекты.",
+    content_ru: "Новый район предлагает масштабную инфраструктуру и современные проекты.",
     cover_image:
       "https://images.pexels.com/photos/4393916/pexels-photo-4393916.jpeg?auto=compress&cs=tinysrgb&w=1200",
     is_trending: true,
@@ -244,16 +236,11 @@ const fallbackNewsArticles: NewsArticle[] = [
     title_en: "Smart city architecture",
     title_ru: "Архитектура умного города",
     excerpt_uz: "Zamonaviy arxitektura va ekologik yechimlar birlashtiriladi.",
-    excerpt_en:
-      "Modern architecture and eco solutions are combined in the new smart city.",
-    excerpt_ru:
-      "Современная архитектура и экологические решения объединены в новом умном городе.",
-    content_uz:
-      "Yangi loyihalarda energiya tejamkor va raqamli boshqaruv tizimlari mavjud.",
-    content_en:
-      "The projects include energy-efficient systems and digital management.",
-    content_ru:
-      "Проекты включают энергоэффективные системы и цифровое управление.",
+    excerpt_en: "Modern architecture and eco solutions are combined in the new smart city.",
+    excerpt_ru: "Современная архитектура и экологические решения объединены в новом умном городе.",
+    content_uz: "Yangi loyihalarda energiya tejamkor va raqamli boshqaruv tizimlari mavjud.",
+    content_en: "The projects include energy-efficient systems and digital management.",
+    content_ru: "Проекты включают энергоэффективные системы и цифровое управление.",
     cover_image:
       "https://images.pexels.com/photos/4393142/pexels-photo-4393142.jpeg?auto=compress&cs=tinysrgb&w=1200",
     is_trending: false,
@@ -275,8 +262,7 @@ const fallbackNewsArticles: NewsArticle[] = [
     content_uz:
       "Mehmonxona eng so‘nggi qulayliklar va ajoyib shahar manzaralari bilan taqdim etiladi.",
     content_en: "The hotel offers premium amenities and stunning city views.",
-    content_ru:
-      "Отель предлагает премиальные удобства и великолепные виды на город.",
+    content_ru: "Отель предлагает премиальные удобства и великолепные виды на город.",
     cover_image:
       "https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=1200",
     is_trending: true,
@@ -342,10 +328,7 @@ const fallbackSiteSettings: SiteSettings = {
 
 export async function getCategories(): Promise<Category[]> {
   if (!supabase) return fallbackCategories;
-  const { data, error } = await supabase
-    .from("categories")
-    .select("*")
-    .order("sort_order");
+  const { data, error } = await supabase.from("categories").select("*").order("sort_order");
   if (error || !data) return fallbackCategories;
   return data as Category[];
 }
@@ -364,11 +347,8 @@ export async function getProjects(opts?: {
     if (opts?.featured) result = result.filter((project) => project.featured);
     if (opts?.popular) result = result.filter((project) => project.is_popular);
     if (opts?.categorySlug)
-      result = result.filter(
-        (project) => project.category?.slug === opts.categorySlug,
-      );
-    if (opts?.status)
-      result = result.filter((project) => project.status === opts.status);
+      result = result.filter((project) => project.category?.slug === opts.categorySlug);
+    if (opts?.status) result = result.filter((project) => project.status === opts.status);
     const orderCol = opts?.orderBy || "created_at";
     const ascending = opts?.ascending ?? false;
     result = [...result].sort((a, b) => {
@@ -416,9 +396,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
   return data as Project;
 }
 
-export async function getProjectImages(
-  projectId: string,
-): Promise<ProjectImage[]> {
+export async function getProjectImages(projectId: string): Promise<ProjectImage[]> {
   if (!supabase) {
     return fallbackProjectImages
       .filter((image) => image.project_id === projectId)
@@ -433,9 +411,7 @@ export async function getProjectImages(
   return data as ProjectImage[];
 }
 
-export async function getProjectVideos(
-  projectId: string,
-): Promise<ProjectVideo[]> {
+export async function getProjectVideos(projectId: string): Promise<ProjectVideo[]> {
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("project_videos")
@@ -446,9 +422,7 @@ export async function getProjectVideos(
   return data as ProjectVideo[];
 }
 
-export async function getProjectDocuments(
-  projectId: string,
-): Promise<ProjectDocument[]> {
+export async function getProjectDocuments(projectId: string): Promise<ProjectDocument[]> {
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("project_documents")
@@ -459,9 +433,7 @@ export async function getProjectDocuments(
   return data as ProjectDocument[];
 }
 
-export async function getProjectTimeline(
-  projectId: string,
-): Promise<ProjectTimelineItem[]> {
+export async function getProjectTimeline(projectId: string): Promise<ProjectTimelineItem[]> {
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("project_timeline")
@@ -474,10 +446,7 @@ export async function getProjectTimeline(
 
 export async function getNewsCategories(): Promise<NewsCategory[]> {
   if (!supabase) return fallbackNewsCategories;
-  const { data, error } = await supabase
-    .from("news_categories")
-    .select("*")
-    .order("sort_order");
+  const { data, error } = await supabase.from("news_categories").select("*").order("sort_order");
   if (error || !data) return fallbackNewsCategories;
   return data as NewsCategory[];
 }
@@ -489,15 +458,11 @@ export async function getNews(opts?: {
 }): Promise<NewsArticle[]> {
   if (!supabase) {
     let result = [...fallbackNewsArticles];
-    if (opts?.trending)
-      result = result.filter((article) => article.is_trending);
+    if (opts?.trending) result = result.filter((article) => article.is_trending);
     if (opts?.categorySlug)
-      result = result.filter(
-        (article) => article.category?.slug === opts.categorySlug,
-      );
+      result = result.filter((article) => article.category?.slug === opts.categorySlug);
     result = result.sort(
-      (a, b) =>
-        new Date(b.published_at).getTime() - new Date(a.published_at).getTime(),
+      (a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime(),
     );
     if (opts?.limit) result = result.slice(0, opts.limit);
     return result;
@@ -522,9 +487,7 @@ export async function getNews(opts?: {
 
 export async function getNewsBySlug(slug: string): Promise<NewsArticle | null> {
   if (!supabase) {
-    return (
-      fallbackNewsArticles.find((article) => article.slug === slug) ?? null
-    );
+    return fallbackNewsArticles.find((article) => article.slug === slug) ?? null;
   }
   const { data, error } = await supabase
     .from("news")
@@ -537,20 +500,14 @@ export async function getNewsBySlug(slug: string): Promise<NewsArticle | null> {
 
 export async function getPartners(): Promise<Partner[]> {
   if (!supabase) return fallbackPartners;
-  const { data, error } = await supabase
-    .from("partners")
-    .select("*")
-    .order("sort_order");
+  const { data, error } = await supabase.from("partners").select("*").order("sort_order");
   if (error || !data) return [];
   return data as Partner[];
 }
 
 export async function getTestimonials(): Promise<Testimonial[]> {
   if (!supabase) return fallbackTestimonials;
-  const { data, error } = await supabase
-    .from("testimonials")
-    .select("*")
-    .order("sort_order");
+  const { data, error } = await supabase.from("testimonials").select("*").order("sort_order");
   if (error || !data) return [];
   return data as Testimonial[];
 }
@@ -568,10 +525,7 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
 
 export async function getAllGalleryImages(): Promise<ProjectImage[]> {
   if (!supabase) return fallbackProjectImages;
-  const { data, error } = await supabase
-    .from("project_images")
-    .select("*")
-    .order("sort_order");
+  const { data, error } = await supabase.from("project_images").select("*").order("sort_order");
   if (error || !data) return [];
   return data as ProjectImage[];
 }
@@ -579,11 +533,7 @@ export async function getAllGalleryImages(): Promise<ProjectImage[]> {
 export async function incrementProjectViews(slug: string): Promise<void> {
   if (!supabase) return;
   try {
-    const { data } = await supabase
-      .from("projects")
-      .select("views")
-      .eq("slug", slug)
-      .maybeSingle();
+    const { data } = await supabase.from("projects").select("views").eq("slug", slug).maybeSingle();
     if (data) {
       await supabase
         .from("projects")

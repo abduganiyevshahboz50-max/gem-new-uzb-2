@@ -1,16 +1,40 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { SectionHeading } from '@/components/section-heading';
-import { useLanguage } from '@/components/language-provider';
+import { motion } from "framer-motion";
+import { SectionHeading } from "@/components/section-heading";
+import { useLanguage } from "@/components/language-provider";
 
 const milestones = [
-  { year: '2023', title: 'Vision Launched', desc: 'Master plan approved for the new district covering 2,000 hectares.' },
-  { year: '2024', title: 'Groundbreaking', desc: 'Construction began on the first 8 flagship projects.' },
-  { year: '2025', title: 'First Completions', desc: 'Central Park and Emerald Villas opened to the public.' },
-  { year: '2026', title: 'Major Deliveries', desc: 'Tashkent Towers, Grand Mosque and Silk Road Mall complete.' },
-  { year: '2028', title: 'National Stadium', desc: 'The 45,000-seat stadium opens for international events.' },
-  { year: '2030', title: 'Future Tech Park', desc: 'Innovation district welcomes tech companies and startups.' },
+  {
+    year: "2023",
+    title: "Vision Launched",
+    desc: "Master plan approved for the new district covering 2,000 hectares.",
+  },
+  {
+    year: "2024",
+    title: "Groundbreaking",
+    desc: "Construction began on the first 8 flagship projects.",
+  },
+  {
+    year: "2025",
+    title: "First Completions",
+    desc: "Central Park and Emerald Villas opened to the public.",
+  },
+  {
+    year: "2026",
+    title: "Major Deliveries",
+    desc: "Tashkent Towers, Grand Mosque and Silk Road Mall complete.",
+  },
+  {
+    year: "2028",
+    title: "National Stadium",
+    desc: "The 45,000-seat stadium opens for international events.",
+  },
+  {
+    year: "2030",
+    title: "Future Tech Park",
+    desc: "Innovation district welcomes tech companies and startups.",
+  },
 ];
 
 export function Timeline() {
@@ -19,7 +43,7 @@ export function Timeline() {
   return (
     <section className="section-padding">
       <div className="container-lux">
-        <SectionHeading title={t('section.timeline')} subtitle={t('section.timelineSub')} />
+        <SectionHeading title={t("section.timeline")} subtitle={t("section.timelineSub")} />
 
         <div className="mt-16 relative">
           <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-royal via-emerald to-gold sm:-translate-x-1/2" />
@@ -30,10 +54,10 @@ export function Timeline() {
                 key={m.year}
                 initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
+                viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6 }}
                 className={`relative flex items-center gap-6 ${
-                  i % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'
+                  i % 2 === 0 ? "sm:flex-row" : "sm:flex-row-reverse"
                 }`}
               >
                 <div className="hidden sm:block flex-1" />

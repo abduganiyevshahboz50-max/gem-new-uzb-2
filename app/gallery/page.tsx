@@ -1,14 +1,15 @@
-import type { Metadata } from 'next';
-import { PageHero } from '@/components/page-hero';
-import { GalleryExplorer } from '@/components/gallery-explorer';
-import { getAllGalleryImages } from '@/lib/data';
+import type { Metadata } from "next";
+import { PageHero } from "@/components/page-hero";
+import { GalleryExplorer } from "@/components/gallery-explorer";
+import { getAllGalleryImages } from "@/lib/data";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Gallery',
-  description: 'Browse the full image gallery of Yangi O\'zbekiston — photos, drone views and 360° panoramas.',
-  alternates: { canonical: '/gallery' },
+  title: "Gallery",
+  description:
+    "Browse the full image gallery of Yangi O'zbekiston — photos, drone views and 360° panoramas.",
+  alternates: { canonical: "/gallery" },
 };
 
 export default async function GalleryPage() {

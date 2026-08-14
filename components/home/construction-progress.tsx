@@ -23,10 +23,7 @@ export function ConstructionProgress({ projects }: { projects: Project[] }) {
   return (
     <section className="section-padding bg-gradient-to-b from-muted/30 to-background">
       <div className="container-lux">
-        <SectionHeading
-          title={t("section.progress")}
-          subtitle={t("section.progressSub")}
-        />
+        <SectionHeading title={t("section.progress")} subtitle={t("section.progressSub")} />
 
         <div className="mt-12 grid gap-4 lg:grid-cols-2">
           {active.map((project, i) => {
@@ -46,9 +43,7 @@ export function ConstructionProgress({ projects }: { projects: Project[] }) {
               >
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <div>
-                    <h3 className="font-display text-base font-semibold">
-                      {title}
-                    </h3>
+                    <h3 className="font-display text-base font-semibold">{title}</h3>
                     {project.construction_company && (
                       <p className="text-xs text-muted-foreground mt-0.5">
                         {project.construction_company}
@@ -62,12 +57,8 @@ export function ConstructionProgress({ projects }: { projects: Project[] }) {
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-muted-foreground">
-                      {t("project.progress")}
-                    </span>
-                    <span className="font-bold text-foreground">
-                      {project.completion_percent}%
-                    </span>
+                    <span className="text-muted-foreground">{t("project.progress")}</span>
+                    <span className="font-bold text-foreground">{project.completion_percent}%</span>
                   </div>
                   <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                     <motion.div
@@ -81,9 +72,7 @@ export function ConstructionProgress({ projects }: { projects: Project[] }) {
                   {project.completion_date && (
                     <p className="text-xs text-muted-foreground">
                       {t("project.completion")}:{" "}
-                      {new Date(project.completion_date).toLocaleDateString(
-                        "en-US",
-                      )}
+                      {new Date(project.completion_date).toLocaleDateString("en-US")}
                     </p>
                   )}
                 </div>

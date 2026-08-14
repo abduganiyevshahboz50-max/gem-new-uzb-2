@@ -1,15 +1,15 @@
-import type { Metadata } from 'next';
-import { PageHero } from '@/components/page-hero';
-import { ProjectsExplorer } from '@/components/projects-explorer';
-import { getProjects, getCategories } from '@/lib/data';
+import type { Metadata } from "next";
+import { PageHero } from "@/components/page-hero";
+import { ProjectsExplorer } from "@/components/projects-explorer";
+import { getProjects, getCategories } from "@/lib/data";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Projects',
+  title: "Projects",
   description:
-    'Browse all projects in Yangi O\'zbekiston — residential buildings, luxury villas, hotels, business centers, parks, mosques, stadiums and more.',
-  alternates: { canonical: '/projects' },
+    "Browse all projects in Yangi O'zbekiston — residential buildings, luxury villas, hotels, business centers, parks, mosques, stadiums and more.",
+  alternates: { canonical: "/projects" },
 };
 
 export default async function ProjectsPage() {

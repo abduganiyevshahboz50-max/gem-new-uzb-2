@@ -17,10 +17,7 @@ export function NewsSection({ news }: { news: NewsArticle[] }) {
   return (
     <section className="section-padding">
       <div className="container-lux">
-        <SectionHeading
-          title={t("section.news")}
-          subtitle={t("section.newsSub")}
-        />
+        <SectionHeading title={t("section.news")} subtitle={t("section.newsSub")} />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {featured && (
@@ -31,10 +28,7 @@ export function NewsSection({ news }: { news: NewsArticle[] }) {
               transition={{ duration: 0.6 }}
               className="lg:col-span-2 lg:row-span-2"
             >
-              <Link
-                href={`/news/${featured.slug}`}
-                className="group block h-full"
-              >
+              <Link href={`/news/${featured.slug}`} className="group block h-full">
                 <div className="card-lux overflow-hidden h-full">
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <Image
@@ -80,11 +74,7 @@ export function NewsSection({ news }: { news: NewsArticle[] }) {
                         <span className="flex items-center gap-1">
                           <Heart className="h-3 w-3" /> {featured.likes}
                         </span>
-                        <span>
-                          {new Date(featured.published_at).toLocaleDateString(
-                            "en-US",
-                          )}
-                        </span>
+                        <span>{new Date(featured.published_at).toLocaleDateString("en-US")}</span>
                       </div>
                     </div>
                   </div>
@@ -101,10 +91,7 @@ export function NewsSection({ news }: { news: NewsArticle[] }) {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: (i + 1) * 0.1 }}
             >
-              <Link
-                href={`/news/${article.slug}`}
-                className="group block h-full"
-              >
+              <Link href={`/news/${article.slug}`} className="group block h-full">
                 <div className="card-lux overflow-hidden h-full flex flex-col sm:flex-row lg:flex-col">
                   <div className="relative aspect-[16/9] sm:aspect-square lg:aspect-[16/9] overflow-hidden sm:w-1/2 lg:w-full">
                     <Image
@@ -138,9 +125,7 @@ export function NewsSection({ news }: { news: NewsArticle[] }) {
                       )}
                     </p>
                     <span className="text-xs text-muted-foreground mt-3 block">
-                      {new Date(article.published_at).toLocaleDateString(
-                        "en-US",
-                      )}
+                      {new Date(article.published_at).toLocaleDateString("en-US")}
                     </span>
                   </div>
                 </div>

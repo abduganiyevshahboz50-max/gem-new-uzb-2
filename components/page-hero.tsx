@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
 export function PageHero({
   title,
@@ -17,11 +17,7 @@ export function PageHero({
     <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden">
       {backgroundImage && (
         <div className="absolute inset-0">
-          <img
-            src={backgroundImage}
-            alt=""
-            className="h-full w-full object-cover"
-          />
+          <img src={backgroundImage} alt="" className="h-full w-full object-cover" />
           <div className="absolute inset-0 hero-overlay" />
         </div>
       )}
@@ -39,7 +35,9 @@ export function PageHero({
             className="inline-flex items-center gap-2 mb-4"
           >
             <span className="h-px w-8 bg-gradient-to-r from-transparent to-gold" />
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{badge}</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              {badge}
+            </span>
             <span className="h-px w-8 bg-gradient-to-l from-transparent to-gold" />
           </motion.div>
         )}

@@ -1,14 +1,15 @@
-import type { Metadata } from 'next';
-import { PageHero } from '@/components/page-hero';
-import { ContactContent } from '@/components/contact-content';
-import { getSiteSettings } from '@/lib/data';
+import type { Metadata } from "next";
+import { PageHero } from "@/components/page-hero";
+import { ContactContent } from "@/components/contact-content";
+import { getSiteSettings } from "@/lib/data";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Get in touch with the Yangi O\'zbekiston team for inquiries, investments and partnerships.',
-  alternates: { canonical: '/contact' },
+  title: "Contact",
+  description:
+    "Get in touch with the Yangi O'zbekiston team for inquiries, investments and partnerships.",
+  alternates: { canonical: "/contact" },
 };
 
 export default async function ContactPage() {

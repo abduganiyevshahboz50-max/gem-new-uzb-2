@@ -13,24 +13,14 @@ interface PageProps {
   params: { slug: string };
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const article = await getNewsBySlug(params.slug);
   if (!article) return { title: "Article Not Found" };
-  const title = localizedField(
-    article as unknown as Record<string, unknown>,
-    "title",
-    "en",
-  );
+  const title = localizedField(article as unknown as Record<string, unknown>, "title", "en");
   return {
     title,
     description:
-      localizedField(
-        article as unknown as Record<string, unknown>,
-        "excerpt",
-        "en",
-      ) || title,
+      localizedField(article as unknown as Record<string, unknown>, "excerpt", "en") || title,
     openGraph: {
       title,
       images: article.cover_image ? [{ url: article.cover_image }] : [],
@@ -43,26 +33,16 @@ export default async function NewsArticlePage({ params }: PageProps) {
   const article = await getNewsBySlug(params.slug);
   if (!article) notFound();
 
-  const related = (await getNews({ limit: 4 }))
-    .filter((n) => n.id !== article.id)
-    .slice(0, 3);
+  const related = (await getNews({ limit: 4 })).filter((n) => n.id !== article.id).slice(0, 3);
 
-  const title = localizedField(
-    article as unknown as Record<string, unknown>,
-    "title",
-    "en",
-  );
+  const title = localizedField(article as unknown as Record<string, unknown>, "title", "en");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: title,
     image: article.cover_image,
     datePublished: article.published_at,
-    articleBody: localizedField(
-      article as unknown as Record<string, unknown>,
-      "content",
-      "en",
-    ),
+    articleBody: localizedField(article as unknown as Record<string, unknown>, "content", "en"),
   };
 
   return (
@@ -117,20 +97,11 @@ export default async function NewsArticlePage({ params }: PageProps) {
           )}
 
           <div className="prose prose-lg dark:prose-invert max-w-none">
-            {(
-              localizedField(
-                article as unknown as Record<string, unknown>,
-                "content",
-                "en",
-              ) || ""
-            )
+            {(localizedField(article as unknown as Record<string, unknown>, "content", "en") || "")
               .split("\n")
               .filter(Boolean)
               .map((para, i) => (
-                <p
-                  key={i}
-                  className="text-base text-foreground/80 leading-relaxed mb-4"
-                >
+                <p key={i} className="text-base text-foreground/80 leading-relaxed mb-4">
                   {para}
                 </p>
               ))}
@@ -140,9 +111,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
         {related.length > 0 && (
           <section className="section-padding bg-muted/30">
             <div className="container-lux">
-              <h2 className="font-display text-2xl font-bold mb-8">
-                Related News
-              </h2>
+              <h2 className="font-display text-2xl font-bold mb-8">Related News</h2>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((n) => (
                   <NewsCard key={n.id} article={n} />

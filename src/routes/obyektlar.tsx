@@ -61,7 +61,7 @@ function Catalog() {
       if (params.holat !== "all" && o.status !== params.holat) return false;
       if (params.tuman !== "all" && o.district !== params.tuman) return false;
       if (o.progress < minProgress) return false;
-      if (q && !(`${o.name} ${o.tagline} ${o.description}`.toLowerCase().includes(q))) return false;
+      if (q && !`${o.name} ${o.tagline} ${o.description}`.toLowerCase().includes(q)) return false;
       return true;
     });
     result = [...result].sort((a, b) => {

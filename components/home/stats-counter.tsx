@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Building2, CheckCircle2, HardHat, TrendingUp, Trees } from 'lucide-react';
-import { useLanguage } from '@/components/language-provider';
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { Building2, CheckCircle2, HardHat, TrendingUp, Trees } from "lucide-react";
+import { useLanguage } from "@/components/language-provider";
 
 interface Stat {
   icon: React.ElementType;
@@ -14,17 +14,17 @@ interface Stat {
 }
 
 const stats: Stat[] = [
-  { icon: Building2, key: 'stats.projects', value: 16, suffix: '+' },
-  { icon: CheckCircle2, key: 'stats.completed', value: 2, suffix: '' },
-  { icon: HardHat, key: 'stats.underConstruction', value: 12, suffix: '' },
-  { icon: TrendingUp, key: 'stats.investment', value: 2.4, suffix: 'B', prefix: '$' },
-  { icon: Trees, key: 'stats.hectares', value: 120, suffix: 'ha' },
+  { icon: Building2, key: "stats.projects", value: 16, suffix: "+" },
+  { icon: CheckCircle2, key: "stats.completed", value: 2, suffix: "" },
+  { icon: HardHat, key: "stats.underConstruction", value: 12, suffix: "" },
+  { icon: TrendingUp, key: "stats.investment", value: 2.4, suffix: "B", prefix: "$" },
+  { icon: Trees, key: "stats.hectares", value: 120, suffix: "ha" },
 ];
 
 export function StatsCounter() {
   const { t } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-100px' });
+  const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
     <section className="relative -mt-20 z-20 section-padding pt-0">
@@ -42,7 +42,7 @@ export function StatsCounter() {
                 <stat.icon className="h-6 w-6 text-primary" />
               </div>
               <div className="font-display text-2xl sm:text-3xl font-bold gradient-text">
-                {stat.prefix || ''}
+                {stat.prefix || ""}
                 <Counter value={stat.value} inView={inView} />
                 {stat.suffix}
               </div>

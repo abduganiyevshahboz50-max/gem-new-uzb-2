@@ -51,10 +51,7 @@ export function InvestmentContent({ projects }: { projects: Project[] }) {
       {/* Why invest */}
       <section className="section-padding">
         <div className="container-lux">
-          <SectionHeading
-            title={t("investment.whyInvest")}
-            subtitle={t("investment.subtitle")}
-          />
+          <SectionHeading title={t("investment.whyInvest")} subtitle={t("investment.subtitle")} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {features.map((f, i) => (
               <motion.div
@@ -68,9 +65,7 @@ export function InvestmentContent({ projects }: { projects: Project[] }) {
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-royal/10 to-emerald/10">
                   <f.icon className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="font-display text-lg font-semibold mb-2">
-                  {f.title}
-                </h3>
+                <h3 className="font-display text-lg font-semibold mb-2">{f.title}</h3>
                 <p className="text-sm text-muted-foreground">{f.desc}</p>
               </motion.div>
             ))}
@@ -96,42 +91,26 @@ export function InvestmentContent({ projects }: { projects: Project[] }) {
                 className="card-lux overflow-hidden"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <img
-                    src={p.cover_image || ""}
-                    alt=""
-                    className="w-full h-full object-cover"
-                  />
+                  <img src={p.cover_image || ""} alt="" className="w-full h-full object-cover" />
                   <div className="absolute top-3 right-3 rounded-full bg-gold/90 px-3 py-1 text-xs font-bold text-navy">
                     {p.completion_percent}% complete
                   </div>
                 </div>
                 <div className="p-5">
                   <h3 className="font-display text-lg font-semibold">
-                    {localizedField(
-                      p as unknown as Record<string, unknown>,
-                      "title",
-                      locale,
-                    )}
+                    {localizedField(p as unknown as Record<string, unknown>, "title", locale)}
                   </h3>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    {p.district}
-                  </p>
+                  <p className="text-sm text-muted-foreground mt-1">{p.district}</p>
                   <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
                     <div>
-                      <p className="text-xs text-muted-foreground">
-                        {t("project.price")}
-                      </p>
+                      <p className="text-xs text-muted-foreground">{t("project.price")}</p>
                       <p className="font-display text-xl font-bold gradient-gold">
                         ${p.price_from?.toLocaleString("en-US")}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-muted-foreground">
-                        {t("investment.roi")}
-                      </p>
-                      <p className="font-display text-xl font-bold text-emerald">
-                        ~20%
-                      </p>
+                      <p className="text-xs text-muted-foreground">{t("investment.roi")}</p>
+                      <p className="font-display text-xl font-bold text-emerald">~20%</p>
                     </div>
                   </div>
                 </div>
@@ -149,9 +128,7 @@ export function InvestmentContent({ projects }: { projects: Project[] }) {
 
 function AdvisorContact() {
   const { t } = useLanguage();
-  const [status, setStatus] = useState<
-    "idle" | "loading" | "success" | "error"
-  >("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -188,8 +165,7 @@ function AdvisorContact() {
             {t("investment.contactAdvisor")}
           </h2>
           <p className="text-white/70 mb-8">
-            Speak with our investment advisors to explore opportunities tailored
-            to your goals.
+            Speak with our investment advisors to explore opportunities tailored to your goals.
           </p>
 
           {status === "success" ? (
@@ -198,10 +174,7 @@ function AdvisorContact() {
               <p className="font-semibold">{t("contact.success")}</p>
             </div>
           ) : (
-            <form
-              onSubmit={onSubmit}
-              className="glass rounded-2xl p-6 space-y-4 text-left"
-            >
+            <form onSubmit={onSubmit} className="glass rounded-2xl p-6 space-y-4 text-left">
               <div className="grid sm:grid-cols-2 gap-4">
                 <input
                   type="text"
@@ -237,24 +210,15 @@ function AdvisorContact() {
                 rows={4}
                 className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-gold resize-none"
               />
-              {status === "error" && (
-                <p className="text-sm text-red-300">{t("contact.error")}</p>
-              )}
-              <Button
-                type="submit"
-                disabled={status === "loading"}
-                className="w-full"
-                size="lg"
-              >
+              {status === "error" && <p className="text-sm text-red-300">{t("contact.error")}</p>}
+              <Button type="submit" disabled={status === "loading"} className="w-full" size="lg">
                 {status === "loading" ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" />{" "}
-                    {t("contact.sending")}
+                    <Loader2 className="h-4 w-4 animate-spin" /> {t("contact.sending")}
                   </>
                 ) : (
                   <>
-                    <Send className="h-4 w-4" />{" "}
-                    {t("investment.contactAdvisor")}
+                    <Send className="h-4 w-4" /> {t("investment.contactAdvisor")}
                   </>
                 )}
               </Button>

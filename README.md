@@ -692,5 +692,7 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-"# gem-new-uzb" 
+
+"# gem-new-uzb"
+
 # gem-new-uzb-2

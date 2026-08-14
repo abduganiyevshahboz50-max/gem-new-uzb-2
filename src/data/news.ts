@@ -41,7 +41,8 @@ export const news: NewsItem[] = [
   {
     slug: "sayr-kochasi-festival",
     title: "Sayr ko'chasida yozgi festival boshlandi",
-    excerpt: "Bir oy davom etadigan festivalda konsertlar, gastro-bozor va ko'cha teatri kutilmoqda.",
+    excerpt:
+      "Bir oy davom etadigan festivalda konsertlar, gastro-bozor va ko'cha teatri kutilmoqda.",
     category: "Tadbir",
     date: "2026-07-04",
     views: 15240,

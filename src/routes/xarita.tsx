@@ -29,8 +29,8 @@ function MapPage() {
         <p className="text-xs uppercase tracking-[0.24em] text-gold">Bosh reja</p>
         <h1 className="mt-3 text-4xl font-bold sm:text-5xl">Interaktiv xarita</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Hududdagi {objects.length} ta obyekt {categories.length} yo'nalish bo'yicha
-          guruhlangan. Belgini bosib obyekt sahifasiga o'ting.
+          Hududdagi {objects.length} ta obyekt {categories.length} yo'nalish bo'yicha guruhlangan.
+          Belgini bosib obyekt sahifasiga o'ting.
         </p>
       </Reveal>
 

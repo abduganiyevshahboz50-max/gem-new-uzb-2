@@ -59,11 +59,7 @@ export function ProjectDetail({
   const { locale, t } = useLanguage();
   const [favorite, setFavorite] = useState(false);
 
-  const title = localizedField(
-    project as unknown as Record<string, unknown>,
-    "title",
-    locale,
-  );
+  const title = localizedField(project as unknown as Record<string, unknown>, "title", locale);
   const description = localizedField(
     project as unknown as Record<string, unknown>,
     "description",
@@ -81,16 +77,12 @@ export function ProjectDetail({
     {
       icon: DollarSign,
       label: t("project.price"),
-      value: project.price_from
-        ? `$${project.price_from.toLocaleString()}`
-        : "—",
+      value: project.price_from ? `$${project.price_from.toLocaleString()}` : "—",
     },
     {
       icon: Maximize,
       label: t("project.area"),
-      value: project.area
-        ? `${project.area.toLocaleString()} ${t("common.sqm")}`
-        : "—",
+      value: project.area ? `${project.area.toLocaleString()} ${t("common.sqm")}` : "—",
     },
     {
       icon: Building,
@@ -100,9 +92,7 @@ export function ProjectDetail({
     {
       icon: Calendar,
       label: t("project.completion"),
-      value: project.completion_date
-        ? new Date(project.completion_date).toLocaleDateString()
-        : "—",
+      value: project.completion_date ? new Date(project.completion_date).toLocaleDateString() : "—",
     },
     {
       icon: HardHat,
@@ -130,11 +120,7 @@ export function ProjectDetail({
     <div className="pt-20 lg:pt-24">
       {/* Cover */}
       <div className="relative h-[50vh] min-h-[400px] overflow-hidden">
-        <img
-          src={project.cover_image || ""}
-          alt={title}
-          className="h-full w-full object-cover"
-        />
+        <img src={project.cover_image || ""} alt={title} className="h-full w-full object-cover" />
         <div className="absolute inset-0 hero-overlay" />
         <div className="absolute inset-0 flex items-end">
           <div className="container-lux pb-10 text-white">
@@ -149,10 +135,7 @@ export function ProjectDetail({
                   {statusLabel(locale, project.status)}
                 </Badge>
                 {project.category && (
-                  <Badge
-                    variant="secondary"
-                    className="bg-white/10 text-white border-white/20"
-                  >
+                  <Badge variant="secondary" className="bg-white/10 text-white border-white/20">
                     {localizedField(
                       project.category as unknown as Record<string, unknown>,
                       "name",
@@ -196,17 +179,13 @@ export function ProjectDetail({
           <div className="lg:col-span-2 space-y-8">
             {/* Description */}
             <div>
-              <p className="text-base text-foreground/80 leading-relaxed">
-                {description}
-              </p>
+              <p className="text-base text-foreground/80 leading-relaxed">{description}</p>
             </div>
 
             {/* Progress */}
             <div className="card-lux p-6">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-display text-lg font-semibold">
-                  {t("project.progress")}
-                </h3>
+                <h3 className="font-display text-lg font-semibold">{t("project.progress")}</h3>
                 <span className="font-display text-2xl font-bold gradient-text">
                   {project.completion_percent}%
                 </span>
@@ -234,10 +213,7 @@ export function ProjectDetail({
                   </TabsTrigger>
                 )}
                 {(beforeImages.length > 0 || afterImages.length > 0) && (
-                  <TabsTrigger
-                    value="beforeafter"
-                    className="text-xs sm:text-sm"
-                  >
+                  <TabsTrigger value="beforeafter" className="text-xs sm:text-sm">
                     {t("project.beforeAfter")}
                   </TabsTrigger>
                 )}
@@ -281,27 +257,17 @@ export function ProjectDetail({
             {/* Videos */}
             {videos.length > 0 && (
               <div>
-                <h3 className="font-display text-xl font-semibold mb-4">
-                  {t("project.videos")}
-                </h3>
+                <h3 className="font-display text-xl font-semibold mb-4">{t("project.videos")}</h3>
                 <div className="grid sm:grid-cols-2 gap-4">
                   {videos.map((v) => (
                     <div key={v.id} className="card-lux overflow-hidden">
                       <div className="aspect-video bg-muted flex items-center justify-center">
                         <video controls className="w-full h-full" src={v.url}>
-                          {localizedField(
-                            v as unknown as Record<string, unknown>,
-                            "title",
-                            locale,
-                          )}
+                          {localizedField(v as unknown as Record<string, unknown>, "title", locale)}
                         </video>
                       </div>
                       <p className="p-3 text-sm font-medium">
-                        {localizedField(
-                          v as unknown as Record<string, unknown>,
-                          "title",
-                          locale,
-                        )}
+                        {localizedField(v as unknown as Record<string, unknown>, "title", locale)}
                       </p>
                     </div>
                   ))}
@@ -325,11 +291,7 @@ export function ProjectDetail({
                       className="flex items-center justify-between card-lux p-4 hover:bg-accent/5"
                     >
                       <span className="text-sm font-medium">
-                        {localizedField(
-                          d as unknown as Record<string, unknown>,
-                          "title",
-                          locale,
-                        )}
+                        {localizedField(d as unknown as Record<string, unknown>, "title", locale)}
                       </span>
                       <span className="text-xs text-primary">Download</span>
                     </a>
@@ -342,9 +304,7 @@ export function ProjectDetail({
           {/* Sidebar */}
           <div className="space-y-6">
             <div className="card-lux p-6">
-              <h3 className="font-display text-lg font-semibold mb-4">
-                {t("project.status")}
-              </h3>
+              <h3 className="font-display text-lg font-semibold mb-4">{t("project.status")}</h3>
               <div className="grid grid-cols-2 gap-4">
                 {stats.map((s) => (
                   <div key={s.label}>
@@ -361,9 +321,7 @@ export function ProjectDetail({
             {/* Map */}
             {project.latitude && project.longitude && (
               <div className="card-lux p-6">
-                <h3 className="font-display text-lg font-semibold mb-4">
-                  {t("project.map")}
-                </h3>
+                <h3 className="font-display text-lg font-semibold mb-4">{t("project.map")}</h3>
                 <div className="aspect-square rounded-xl overflow-hidden bg-muted relative">
                   <iframe
                     title="Location map"
@@ -392,21 +350,11 @@ export function ProjectDetail({
   );
 }
 
-function BeforeAfter({
-  before,
-  after,
-}: {
-  before: ProjectImage[];
-  after: ProjectImage[];
-}) {
+function BeforeAfter({ before, after }: { before: ProjectImage[]; after: ProjectImage[] }) {
   const { locale, t } = useLanguage();
   const pairs = Math.min(before.length, after.length);
   if (pairs === 0)
-    return (
-      <p className="text-sm text-muted-foreground">
-        No before/after images available.
-      </p>
-    );
+    return <p className="text-sm text-muted-foreground">No before/after images available.</p>;
   return (
     <div className="grid sm:grid-cols-2 gap-4">
       {Array.from({ length: pairs }).map((_, i) => (
@@ -414,21 +362,13 @@ function BeforeAfter({
           <div>
             <p className="text-xs text-muted-foreground mb-1">Before</p>
             <div className="relative aspect-square rounded-xl overflow-hidden">
-              <img
-                src={before[i].url}
-                alt=""
-                className="w-full h-full object-cover"
-              />
+              <img src={before[i].url} alt="" className="w-full h-full object-cover" />
             </div>
           </div>
           <div>
             <p className="text-xs text-muted-foreground mb-1">After</p>
             <div className="relative aspect-square rounded-xl overflow-hidden">
-              <img
-                src={after[i].url}
-                alt=""
-                className="w-full h-full object-cover"
-              />
+              <img src={after[i].url} alt="" className="w-full h-full object-cover" />
             </div>
           </div>
         </div>
@@ -437,13 +377,7 @@ function BeforeAfter({
   );
 }
 
-function TimelineView({
-  timeline,
-  locale,
-}: {
-  timeline: ProjectTimelineItem[];
-  locale: Locale;
-}) {
+function TimelineView({ timeline, locale }: { timeline: ProjectTimelineItem[]; locale: Locale }) {
   return (
     <div className="relative pl-8">
       <div className="absolute left-3 top-0 bottom-0 w-0.5 bg-gradient-to-b from-royal to-emerald" />
@@ -464,23 +398,13 @@ function TimelineView({
               <span className="text-xs text-muted-foreground">
                 {new Date(item.date).toLocaleDateString("en-US")}
               </span>
-              <span className="text-xs font-bold gradient-text">
-                {item.percent_at_time}%
-              </span>
+              <span className="text-xs font-bold gradient-text">{item.percent_at_time}%</span>
             </div>
             <h4 className="font-semibold text-sm">
-              {localizedField(
-                item as unknown as Record<string, unknown>,
-                "title",
-                locale,
-              )}
+              {localizedField(item as unknown as Record<string, unknown>, "title", locale)}
             </h4>
             <p className="text-xs text-muted-foreground mt-1">
-              {localizedField(
-                item as unknown as Record<string, unknown>,
-                "description",
-                locale,
-              )}
+              {localizedField(item as unknown as Record<string, unknown>, "description", locale)}
             </p>
           </div>
         </motion.div>
@@ -491,9 +415,7 @@ function TimelineView({
 
 function InquiryForm({ projectId }: { projectId: string }) {
   const { t } = useLanguage();
-  const [status, setStatus] = useState<
-    "idle" | "loading" | "success" | "error"
-  >("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -533,9 +455,7 @@ function InquiryForm({ projectId }: { projectId: string }) {
 
   return (
     <div className="card-lux p-6">
-      <h3 className="font-display text-lg font-semibold mb-4">
-        {t("project.inquire")}
-      </h3>
+      <h3 className="font-display text-lg font-semibold mb-4">{t("project.inquire")}</h3>
       <form onSubmit={onSubmit} className="space-y-3">
         <input
           type="text"
@@ -570,15 +490,8 @@ function InquiryForm({ projectId }: { projectId: string }) {
           rows={3}
           className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none"
         />
-        {status === "error" && (
-          <p className="text-xs text-destructive">{t("contact.error")}</p>
-        )}
-        <Button
-          type="submit"
-          disabled={status === "loading"}
-          className="w-full"
-          size="sm"
-        >
+        {status === "error" && <p className="text-xs text-destructive">{t("contact.error")}</p>}
+        <Button type="submit" disabled={status === "loading"} className="w-full" size="sm">
           {status === "loading" ? t("contact.sending") : t("contact.send")}
         </Button>
       </form>

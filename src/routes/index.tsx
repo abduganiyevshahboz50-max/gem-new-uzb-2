@@ -21,7 +21,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Yangi O'zbekiston — kelajak shahri obyektlari" },
       {
         property: "og:description",
-        content: "24 ta yirik obyekt, qurilish jarayoni, interaktiv xarita va investitsiya imkoniyatlari.",
+        content:
+          "24 ta yirik obyekt, qurilish jarayoni, interaktiv xarita va investitsiya imkoniyatlari.",
       },
     ],
   }),
@@ -36,10 +37,26 @@ const stats = [
 ];
 
 const timeline = [
-  { year: "2024", title: "Bosh reja tasdiqlandi", text: "1250 gektar hudud uchun master-plan qabul qilindi." },
-  { year: "2025", title: "Birinchi navbat", text: "Milliy bog', sayr ko'chasi va metro bekati ochildi." },
-  { year: "2026", title: "Faol qurilish", text: "18 ta obyekt bir vaqtda quriladi, 74% ish bajarildi." },
-  { year: "2028", title: "To'liq ishga tushish", text: "Barcha ijtimoiy va transport infratuzilmasi yakunlanadi." },
+  {
+    year: "2024",
+    title: "Bosh reja tasdiqlandi",
+    text: "1250 gektar hudud uchun master-plan qabul qilindi.",
+  },
+  {
+    year: "2025",
+    title: "Birinchi navbat",
+    text: "Milliy bog', sayr ko'chasi va metro bekati ochildi.",
+  },
+  {
+    year: "2026",
+    title: "Faol qurilish",
+    text: "18 ta obyekt bir vaqtda quriladi, 74% ish bajarildi.",
+  },
+  {
+    year: "2028",
+    title: "To'liq ishga tushish",
+    text: "Barcha ijtimoiy va transport infratuzilmasi yakunlanadi.",
+  },
 ];
 
 const testimonials = [
@@ -261,7 +278,9 @@ function Home() {
                   />
                   <div className="flex-1">
                     <h3 className="font-semibold">{o.name}</h3>
-                    <p className="text-sm text-muted-foreground">{o.completion} · {o.developer}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {o.completion} · {o.developer}
+                    </p>
                     <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted">
                       <div
                         className="h-full rounded-full bg-gradient-royal"
@@ -289,7 +308,9 @@ function Home() {
           {timeline.map((t, i) => (
             <Reveal key={t.year} delay={i * 0.08}>
               <div className="relative surface-card h-full rounded-2xl p-6">
-                <span className="font-display text-3xl font-bold text-gradient-royal">{t.year}</span>
+                <span className="font-display text-3xl font-bold text-gradient-royal">
+                  {t.year}
+                </span>
                 <h3 className="mt-3 font-semibold">{t.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{t.text}</p>
               </div>

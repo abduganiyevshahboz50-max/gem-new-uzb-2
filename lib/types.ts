@@ -1,6 +1,6 @@
-export type Locale = 'uz' | 'en' | 'ru';
+export type Locale = "uz" | "en" | "ru";
 
-export type ProjectStatus = 'planned' | 'under_construction' | 'completed';
+export type ProjectStatus = "planned" | "under_construction" | "completed";
 
 export interface Category {
   id: string;

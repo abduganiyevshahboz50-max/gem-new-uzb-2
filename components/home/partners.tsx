@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { SectionHeading } from '@/components/section-heading';
-import { useLanguage } from '@/components/language-provider';
-import type { Partner } from '@/lib/types';
+import { motion } from "framer-motion";
+import { SectionHeading } from "@/components/section-heading";
+import { useLanguage } from "@/components/language-provider";
+import type { Partner } from "@/lib/types";
 
 export function Partners({ partners }: { partners: Partner[] }) {
   const { t } = useLanguage();
@@ -12,7 +12,7 @@ export function Partners({ partners }: { partners: Partner[] }) {
   return (
     <section className="section-padding">
       <div className="container-lux">
-        <SectionHeading title={t('section.partners')} subtitle={t('section.partnersSub')} />
+        <SectionHeading title={t("section.partners")} subtitle={t("section.partnersSub")} />
 
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {partners.map((partner, i) => (

@@ -16,19 +16,9 @@ const statusColors: Record<string, string> = {
   completed: "bg-emerald-500/10 text-emerald-500 border-emerald-500/20",
 };
 
-export function ProjectCard({
-  project,
-  index = 0,
-}: {
-  project: Project;
-  index?: number;
-}) {
+export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   const { locale, t } = useLanguage();
-  const title = localizedField(
-    project as unknown as Record<string, unknown>,
-    "title",
-    locale,
-  );
+  const title = localizedField(project as unknown as Record<string, unknown>, "title", locale);
   const description = localizedField(
     project as unknown as Record<string, unknown>,
     "description",
@@ -73,9 +63,7 @@ export function ProjectCard({
             <h3 className="font-display text-lg font-semibold leading-tight mb-2 group-hover:text-primary transition-colors">
               {title}
             </h3>
-            <p className="text-sm text-muted-foreground line-clamp-2 mb-4 flex-1">
-              {description}
-            </p>
+            <p className="text-sm text-muted-foreground line-clamp-2 mb-4 flex-1">{description}</p>
 
             <div className="flex flex-wrap gap-3 text-xs text-muted-foreground mb-4">
               {project.district && (
@@ -100,12 +88,8 @@ export function ProjectCard({
 
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-muted-foreground">
-                  {t("project.progress")}
-                </span>
-                <span className="font-semibold text-foreground">
-                  {project.completion_percent}%
-                </span>
+                <span className="text-muted-foreground">{t("project.progress")}</span>
+                <span className="font-semibold text-foreground">{project.completion_percent}%</span>
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                 <div
@@ -117,9 +101,7 @@ export function ProjectCard({
 
             {project.price_from && (
               <div className="mt-4 pt-4 border-t border-border flex items-center justify-between">
-                <span className="text-xs text-muted-foreground">
-                  {t("project.price")}
-                </span>
+                <span className="text-xs text-muted-foreground">{t("project.price")}</span>
                 <span className="font-display text-lg font-bold gradient-gold">
                   ${project.price_from.toLocaleString("en-US")}
                 </span>

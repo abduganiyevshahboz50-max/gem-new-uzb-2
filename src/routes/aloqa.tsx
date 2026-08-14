@@ -121,9 +121,7 @@ function Contact() {
                 {f.q}
                 <span className="text-gold">{open === i ? "−" : "+"}</span>
               </button>
-              {open === i && (
-                <p className="px-6 pb-5 text-sm text-muted-foreground">{f.a}</p>
-              )}
+              {open === i && <p className="px-6 pb-5 text-sm text-muted-foreground">{f.a}</p>}
             </div>
           ))}
         </div>

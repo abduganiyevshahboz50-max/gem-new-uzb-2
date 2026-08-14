@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, ZoomIn } from 'lucide-react';
-import { SectionHeading } from '@/components/section-heading';
-import { useLanguage } from '@/components/language-provider';
-import type { ProjectImage } from '@/lib/types';
+import { useState } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, ZoomIn } from "lucide-react";
+import { SectionHeading } from "@/components/section-heading";
+import { useLanguage } from "@/components/language-provider";
+import type { ProjectImage } from "@/lib/types";
 
 export function GalleryPreview({ images }: { images: ProjectImage[] }) {
   const { t } = useLanguage();
@@ -17,7 +17,7 @@ export function GalleryPreview({ images }: { images: ProjectImage[] }) {
   return (
     <section className="section-padding bg-gradient-to-b from-background to-muted/30">
       <div className="container-lux">
-        <SectionHeading title={t('section.gallery')} subtitle={t('section.gallerySub')} />
+        <SectionHeading title={t("section.gallery")} subtitle={t("section.gallerySub")} />
 
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3">
           {display.map((img, i) => (
@@ -28,13 +28,13 @@ export function GalleryPreview({ images }: { images: ProjectImage[] }) {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: (i % 4) * 0.05 }}
               className={`group relative overflow-hidden rounded-xl cursor-pointer ${
-                i === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'
+                i === 0 ? "col-span-2 row-span-2 aspect-square" : "aspect-square"
               }`}
               onClick={() => setSelected(img)}
             >
               <Image
                 src={img.url}
-                alt={img.caption_en || 'Gallery image'}
+                alt={img.caption_en || "Gallery image"}
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -77,7 +77,13 @@ function Lightbox({ image, onClose }: { image: ProjectImage | null; onClose: () 
             onClick={(e) => e.stopPropagation()}
             className="relative max-w-4xl w-full aspect-[4/3] rounded-2xl overflow-hidden"
           >
-            <Image src={image.url} alt={image.caption_en || ''} fill className="object-cover" sizes="100vw" />
+            <Image
+              src={image.url}
+              alt={image.caption_en || ""}
+              fill
+              className="object-cover"
+              sizes="100vw"
+            />
           </motion.div>
         </motion.div>
       )}

@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { Star, Quote } from 'lucide-react';
-import { SectionHeading } from '@/components/section-heading';
-import { useLanguage } from '@/components/language-provider';
-import { localizedField } from '@/lib/i18n';
-import type { Testimonial } from '@/lib/types';
+import { motion } from "framer-motion";
+import { Star, Quote } from "lucide-react";
+import { SectionHeading } from "@/components/section-heading";
+import { useLanguage } from "@/components/language-provider";
+import { localizedField } from "@/lib/i18n";
+import type { Testimonial } from "@/lib/types";
 
 export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   const { locale, t } = useLanguage();
@@ -14,7 +14,7 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
   return (
     <section className="section-padding bg-gradient-to-b from-muted/30 to-background">
       <div className="container-lux">
-        <SectionHeading title={t('section.testimonials')} subtitle={t('section.testimonialsSub')} />
+        <SectionHeading title={t("section.testimonials")} subtitle={t("section.testimonialsSub")} />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((item, i) => (
@@ -28,13 +28,14 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
             >
               <Quote className="h-8 w-8 text-primary/20 mb-4" />
               <p className="text-sm text-foreground/80 leading-relaxed flex-1">
-                &ldquo;{localizedField(item as unknown as Record<string, unknown>, 'quote', locale)}&rdquo;
+                &ldquo;{localizedField(item as unknown as Record<string, unknown>, "quote", locale)}
+                &rdquo;
               </p>
               <div className="flex items-center gap-1 mt-4">
                 {Array.from({ length: 5 }).map((_, s) => (
                   <Star
                     key={s}
-                    className={`h-4 w-4 ${s < item.rating ? 'fill-gold text-gold' : 'text-muted'}`}
+                    className={`h-4 w-4 ${s < item.rating ? "fill-gold text-gold" : "text-muted"}`}
                   />
                 ))}
               </div>
@@ -45,7 +46,7 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
                 <div>
                   <p className="font-semibold text-sm">{item.author}</p>
                   <p className="text-xs text-muted-foreground">
-                    {localizedField(item as unknown as Record<string, unknown>, 'role', locale)}
+                    {localizedField(item as unknown as Record<string, unknown>, "role", locale)}
                   </p>
                 </div>
               </div>

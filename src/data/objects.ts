@@ -82,8 +82,7 @@ export const objectImage = (o: SiteObject) => img[o.category];
 export const categoryLabel = (key: CategoryKey) =>
   categories.find((c) => c.key === key)?.label ?? key;
 
-export const statusLabel = (key: StatusKey) =>
-  statuses.find((s) => s.key === key)?.label ?? key;
+export const statusLabel = (key: StatusKey) => statuses.find((s) => s.key === key)?.label ?? key;
 
 export const objects: SiteObject[] = [
   {

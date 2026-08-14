@@ -1,14 +1,15 @@
-import type { Metadata } from 'next';
-import { PageHero } from '@/components/page-hero';
-import { LiveMap } from '@/components/live-map';
-import { getProjects, getCategories } from '@/lib/data';
+import type { Metadata } from "next";
+import { PageHero } from "@/components/page-hero";
+import { LiveMap } from "@/components/live-map";
+import { getProjects, getCategories } from "@/lib/data";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Live Map',
-  description: 'Explore every project in Yangi O\'zbekiston on the interactive live map with filters by category and status.',
-  alternates: { canonical: '/map' },
+  title: "Live Map",
+  description:
+    "Explore every project in Yangi O'zbekiston on the interactive live map with filters by category and status.",
+  alternates: { canonical: "/map" },
 };
 
 export default async function MapPage() {

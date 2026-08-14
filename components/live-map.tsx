@@ -1,35 +1,35 @@
-'use client';
+"use client";
 
-import { useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import { MapPin, Filter, X } from 'lucide-react';
-import { useLanguage } from '@/components/language-provider';
-import { localizedField, statusLabel } from '@/lib/i18n';
-import type { Project, Category, Locale } from '@/lib/types';
-import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
+import { useState, useMemo } from "react";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { MapPin, Filter, X } from "lucide-react";
+import { useLanguage } from "@/components/language-provider";
+import { localizedField, statusLabel } from "@/lib/i18n";
+import type { Project, Category, Locale } from "@/lib/types";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 const statusColors: Record<string, string> = {
-  planned: 'bg-blue-500',
-  under_construction: 'bg-amber-500',
-  completed: 'bg-emerald-500',
+  planned: "bg-blue-500",
+  under_construction: "bg-amber-500",
+  completed: "bg-emerald-500",
 };
 
 export function LiveMap({ projects, categories }: { projects: Project[]; categories: Category[] }) {
   const { locale, t } = useLanguage();
   const [selected, setSelected] = useState<Project | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [activeStatus, setActiveStatus] = useState<string>('all');
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [activeStatus, setActiveStatus] = useState<string>("all");
 
   const filtered = useMemo(() => {
     return projects.filter((p) => {
       if (!p.latitude || !p.longitude) return false;
-      if (activeCategory !== 'all') {
+      if (activeCategory !== "all") {
         const cat = categories.find((c) => c.slug === activeCategory);
         if (!cat || p.category_id !== cat.id) return false;
       }
-      if (activeStatus !== 'all' && p.status !== activeStatus) return false;
+      if (activeStatus !== "all" && p.status !== activeStatus) return false;
       return true;
     });
   }, [projects, categories, activeCategory, activeStatus]);
@@ -66,31 +66,31 @@ export function LiveMap({ projects, categories }: { projects: Project[]; categor
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 text-sm font-semibold">
             <Filter className="h-4 w-4 text-primary" />
-            {t('search.filter')}
+            {t("search.filter")}
           </div>
           <div className="flex flex-wrap gap-2">
             <FilterChip
-              active={activeCategory === 'all'}
-              onClick={() => setActiveCategory('all')}
-              label={t('search.allTypes')}
+              active={activeCategory === "all"}
+              onClick={() => setActiveCategory("all")}
+              label={t("search.allTypes")}
             />
             {categories.map((c) => (
               <FilterChip
                 key={c.slug}
                 active={activeCategory === c.slug}
                 onClick={() => setActiveCategory(c.slug)}
-                label={localizedField(c as unknown as Record<string, unknown>, 'name', locale)}
+                label={localizedField(c as unknown as Record<string, unknown>, "name", locale)}
               />
             ))}
           </div>
           <div className="w-px h-6 bg-border mx-1" />
           <div className="flex flex-wrap gap-2">
             <FilterChip
-              active={activeStatus === 'all'}
-              onClick={() => setActiveStatus('all')}
-              label={t('search.allStatuses')}
+              active={activeStatus === "all"}
+              onClick={() => setActiveStatus("all")}
+              label={t("search.allStatuses")}
             />
-            {['planned', 'under_construction', 'completed'].map((s) => (
+            {["planned", "under_construction", "completed"].map((s) => (
               <FilterChip
                 key={s}
                 active={activeStatus === s}
@@ -122,20 +122,24 @@ export function LiveMap({ projects, categories }: { projects: Project[]; categor
                     onClick={() => setSelected(p)}
                     className="absolute -translate-x-1/2 -translate-y-full pointer-events-auto"
                     style={{ left: `${x}%`, top: `${y}%` }}
-                    aria-label={localizedField(p as unknown as Record<string, unknown>, 'title', locale)}
+                    aria-label={localizedField(
+                      p as unknown as Record<string, unknown>,
+                      "title",
+                      locale,
+                    )}
                   >
                     <motion.div
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
-                      transition={{ type: 'spring', stiffness: 200, damping: 15 }}
+                      transition={{ type: "spring", stiffness: 200, damping: 15 }}
                       whileHover={{ scale: 1.3 }}
                       className="relative"
                     >
                       <MapPin
                         className={cn(
-                          'h-8 w-8 drop-shadow-lg',
+                          "h-8 w-8 drop-shadow-lg",
                           statusColors[p.status],
-                          'text-white fill-current',
+                          "text-white fill-current",
                         )}
                       />
                       <span className="absolute top-1 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-white" />
@@ -150,7 +154,8 @@ export function LiveMap({ projects, categories }: { projects: Project[]; categor
         {/* Sidebar list */}
         <div className="space-y-3 max-h-[600px] overflow-y-auto scrollbar-hide">
           <p className="text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">{filtered.length}</span> {t('search.results')}
+            <span className="font-semibold text-foreground">{filtered.length}</span>{" "}
+            {t("search.results")}
           </p>
           {filtered.map((p, i) => (
             <motion.button
@@ -160,15 +165,17 @@ export function LiveMap({ projects, categories }: { projects: Project[]; categor
               transition={{ delay: i * 0.03 }}
               onClick={() => setSelected(p)}
               className={cn(
-                'card-lux p-4 text-left w-full',
-                selected?.id === p.id && 'ring-2 ring-primary',
+                "card-lux p-4 text-left w-full",
+                selected?.id === p.id && "ring-2 ring-primary",
               )}
             >
               <div className="flex items-start gap-3">
-                <div className={cn('mt-1 h-3 w-3 rounded-full flex-shrink-0', statusColors[p.status])} />
+                <div
+                  className={cn("mt-1 h-3 w-3 rounded-full flex-shrink-0", statusColors[p.status])}
+                />
                 <div className="flex-1 min-w-0">
                   <h3 className="font-semibold text-sm truncate">
-                    {localizedField(p as unknown as Record<string, unknown>, 'title', locale)}
+                    {localizedField(p as unknown as Record<string, unknown>, "title", locale)}
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">{p.district}</p>
                   <div className="flex items-center gap-2 mt-2">
@@ -200,21 +207,26 @@ export function LiveMap({ projects, categories }: { projects: Project[]; categor
               <X className="h-4 w-4" />
             </button>
             <h3 className="font-display text-lg font-semibold pr-6">
-              {localizedField(selected as unknown as Record<string, unknown>, 'title', locale)}
+              {localizedField(selected as unknown as Record<string, unknown>, "title", locale)}
             </h3>
             <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
-              {localizedField(selected as unknown as Record<string, unknown>, 'description', locale)}
+              {localizedField(
+                selected as unknown as Record<string, unknown>,
+                "description",
+                locale,
+              )}
             </p>
             <div className="flex items-center gap-3 mt-3 text-xs text-muted-foreground">
               <span>{selected.district}</span>
-              <span>{selected.completion_percent}% {t('common.percentage')}</span>
+              <span>
+                {selected.completion_percent}% {t("common.percentage")}
+              </span>
             </div>
             <Link
               href={`/projects/${selected.slug}`}
               className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:gap-2 transition-all"
             >
-              {t('project.viewDetails')}
-              →
+              {t("project.viewDetails")}→
             </Link>
           </div>
         </motion.div>
@@ -223,13 +235,23 @@ export function LiveMap({ projects, categories }: { projects: Project[]; categor
   );
 }
 
-function FilterChip({ active, onClick, label }: { active: boolean; onClick: () => void; label: string }) {
+function FilterChip({
+  active,
+  onClick,
+  label,
+}: {
+  active: boolean;
+  onClick: () => void;
+  label: string;
+}) {
   return (
     <button
       onClick={onClick}
       className={cn(
-        'rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
-        active ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-muted/70',
+        "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
+        active
+          ? "bg-primary text-primary-foreground"
+          : "bg-muted text-muted-foreground hover:bg-muted/70",
       )}
     >
       {label}

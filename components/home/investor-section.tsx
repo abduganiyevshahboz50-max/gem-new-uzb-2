@@ -1,16 +1,32 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { ArrowRight, TrendingUp, Shield, Building2, Percent } from 'lucide-react';
-import { SectionHeading } from '@/components/section-heading';
-import { useLanguage } from '@/components/language-provider';
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, TrendingUp, Shield, Building2, Percent } from "lucide-react";
+import { SectionHeading } from "@/components/section-heading";
+import { useLanguage } from "@/components/language-provider";
 
 const features = [
-  { icon: TrendingUp, title: 'High ROI', desc: 'Expected returns of 15-25% annually on premium properties' },
-  { icon: Shield, title: 'Secure Investment', desc: 'Government-backed development with transparent legal framework' },
-  { icon: Building2, title: 'Premium Assets', desc: 'World-class architecture and infrastructure standards' },
-  { icon: Percent, title: 'Flexible Payment', desc: 'Installment plans and mortgage options available' },
+  {
+    icon: TrendingUp,
+    title: "High ROI",
+    desc: "Expected returns of 15-25% annually on premium properties",
+  },
+  {
+    icon: Shield,
+    title: "Secure Investment",
+    desc: "Government-backed development with transparent legal framework",
+  },
+  {
+    icon: Building2,
+    title: "Premium Assets",
+    desc: "World-class architecture and infrastructure standards",
+  },
+  {
+    icon: Percent,
+    title: "Flexible Payment",
+    desc: "Installment plans and mortgage options available",
+  },
 ];
 
 export function InvestorSection() {
@@ -33,12 +49,12 @@ export function InvestorSection() {
           >
             <span className="h-px w-8 bg-gradient-to-r from-transparent to-gold" />
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-              {t('section.investor')}
+              {t("section.investor")}
             </span>
             <span className="h-px w-8 bg-gradient-to-l from-transparent to-gold" />
           </motion.div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-balance">
-            {t('section.investorSub')}
+            {t("section.investorSub")}
           </h2>
         </div>
 
@@ -66,7 +82,7 @@ export function InvestorSection() {
             href="/investment"
             className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold to-gold-light px-8 py-4 text-base font-semibold text-navy shadow-xl shadow-gold/20 hover:scale-105 transition-transform"
           >
-            {t('investment.contactAdvisor')}
+            {t("investment.contactAdvisor")}
             <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>

@@ -18,10 +18,7 @@ export function Hero() {
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
 
   return (
-    <section
-      ref={ref}
-      className="relative h-screen min-h-[700px] overflow-hidden"
-    >
+    <section ref={ref} className="relative h-screen min-h-[700px] overflow-hidden">
       {/* Background */}
       <motion.div style={{ scale }} className="absolute inset-0">
         <img

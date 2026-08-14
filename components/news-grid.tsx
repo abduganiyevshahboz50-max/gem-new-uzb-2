@@ -62,20 +62,14 @@ export function NewsGrid({
               key={c.slug}
               active={category === c.slug}
               onClick={() => setCategory(c.slug)}
-              label={localizedField(
-                c as unknown as Record<string, unknown>,
-                "name",
-                locale,
-              )}
+              label={localizedField(c as unknown as Record<string, unknown>, "name", locale)}
             />
           ))}
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-center text-muted-foreground py-20">
-          {t("search.noResults")}
-        </p>
+        <p className="text-center text-muted-foreground py-20">{t("search.noResults")}</p>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((article, i) => (
@@ -86,10 +80,7 @@ export function NewsGrid({
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: (i % 3) * 0.1 }}
             >
-              <Link
-                href={`/news/${article.slug}`}
-                className="group block h-full"
-              >
+              <Link href={`/news/${article.slug}`} className="group block h-full">
                 <div className="card-lux overflow-hidden h-full flex flex-col">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
@@ -135,11 +126,7 @@ export function NewsGrid({
                       <span className="flex items-center gap-1">
                         <Heart className="h-3 w-3" /> {article.likes}
                       </span>
-                      <span>
-                        {new Date(article.published_at).toLocaleDateString(
-                          "en-US",
-                        )}
-                      </span>
+                      <span>{new Date(article.published_at).toLocaleDateString("en-US")}</span>
                     </div>
                   </div>
                 </div>

@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { createContext, useContext, useState, useCallback, useEffect } from 'react';
-import type { Locale } from '@/lib/types';
-import { t as translate, LOCALES, LOCALE_LABELS, LOCALE_FLAGS } from '@/lib/i18n';
+import { createContext, useContext, useState, useCallback, useEffect } from "react";
+import type { Locale } from "@/lib/types";
+import { t as translate, LOCALES, LOCALE_LABELS, LOCALE_FLAGS } from "@/lib/i18n";
 
 interface LanguageContextValue {
   locale: Locale;
@@ -15,13 +15,13 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-const STORAGE_KEY = 'yo-locale';
+const STORAGE_KEY = "yo-locale";
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('en');
+  const [locale, setLocaleState] = useState<Locale>("en");
 
   useEffect(() => {
-    const stored = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
+    const stored = typeof window !== "undefined" ? localStorage.getItem(STORAGE_KEY) : null;
     if (stored && LOCALES.includes(stored as Locale)) {
       setLocaleState(stored as Locale);
     }
@@ -29,7 +29,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const setLocale = useCallback((l: Locale) => {
     setLocaleState(l);
-    if (typeof window !== 'undefined') localStorage.setItem(STORAGE_KEY, l);
+    if (typeof window !== "undefined") localStorage.setItem(STORAGE_KEY, l);
   }, []);
 
   const t = useCallback((key: string) => translate(locale, key), [locale]);
@@ -45,6 +45,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
 export function useLanguage() {
   const ctx = useContext(LanguageContext);
-  if (!ctx) throw new Error('useLanguage must be used within LanguageProvider');
+  if (!ctx) throw new Error("useLanguage must be used within LanguageProvider");
   return ctx;
 }

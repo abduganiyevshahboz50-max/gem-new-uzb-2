@@ -247,7 +247,9 @@ function ObjectDetail() {
               <button
                 onClick={() => setFav((v) => !v)}
                 className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm transition-colors ${
-                  fav ? "border-gold/50 bg-gold/10 text-gold" : "border-border text-muted-foreground"
+                  fav
+                    ? "border-gold/50 bg-gold/10 text-gold"
+                    : "border-border text-muted-foreground"
                 }`}
               >
                 <Heart className={`size-4 ${fav ? "fill-current" : ""}`} /> Saqlash

@@ -1,14 +1,15 @@
-import type { Metadata } from 'next';
-import { PageHero } from '@/components/page-hero';
-import { NewsGrid } from '@/components/news-grid';
-import { getNews, getNewsCategories } from '@/lib/data';
+import type { Metadata } from "next";
+import { PageHero } from "@/components/page-hero";
+import { NewsGrid } from "@/components/news-grid";
+import { getNews, getNewsCategories } from "@/lib/data";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'News',
-  description: 'Latest news and updates from Yangi O\'zbekiston — construction progress, investment news, events and more.',
-  alternates: { canonical: '/news' },
+  title: "News",
+  description:
+    "Latest news and updates from Yangi O'zbekiston — construction progress, investment news, events and more.",
+  alternates: { canonical: "/news" },
 };
 
 export default async function NewsPage() {

@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import type { ProjectImage } from '@/lib/types';
+import { useState } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import type { ProjectImage } from "@/lib/types";
 
 export function GallerySlider({ images }: { images: ProjectImage[] }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -14,7 +14,8 @@ export function GallerySlider({ images }: { images: ProjectImage[] }) {
   const open = (i: number) => setLightboxIndex(i);
   const close = () => setLightboxIndex(null);
   const next = () => setLightboxIndex((i) => (i === null ? i : (i + 1) % images.length));
-  const prev = () => setLightboxIndex((i) => (i === null ? i : (i - 1 + images.length) % images.length));
+  const prev = () =>
+    setLightboxIndex((i) => (i === null ? i : (i - 1 + images.length) % images.length));
 
   return (
     <>
@@ -31,7 +32,7 @@ export function GallerySlider({ images }: { images: ProjectImage[] }) {
           >
             <Image
               src={img.url}
-              alt={img.caption_en || ''}
+              alt={img.caption_en || ""}
               fill
               sizes="(max-width: 768px) 50vw, 33vw"
               className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -63,14 +64,20 @@ export function GallerySlider({ images }: { images: ProjectImage[] }) {
               <X className="h-5 w-5" />
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); prev(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                prev();
+              }}
               className="absolute left-4 flex h-12 w-12 items-center justify-center rounded-full glass text-white hover:bg-white/20 z-10"
               aria-label="Previous"
             >
               <ChevronLeft className="h-6 w-6" />
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); next(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                next();
+              }}
               className="absolute right-4 flex h-12 w-12 items-center justify-center rounded-full glass text-white hover:bg-white/20 z-10"
               aria-label="Next"
             >
@@ -83,7 +90,13 @@ export function GallerySlider({ images }: { images: ProjectImage[] }) {
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-5xl w-full aspect-[4/3] rounded-2xl overflow-hidden"
             >
-              <Image src={images[lightboxIndex].url} alt="" fill className="object-contain" sizes="100vw" />
+              <Image
+                src={images[lightboxIndex].url}
+                alt=""
+                fill
+                className="object-contain"
+                sizes="100vw"
+              />
             </motion.div>
           </motion.div>
         )}
