@@ -8,10 +8,11 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "npx nitro build --preset vercel",
+    "build:vite": "vite build",
     "build:dev": "vite build --mode development",
-    "preview": "vite preview",
-    "netlify:build": "npm run build",
+    "preview": "npx nitro preview",
+    "netlify:build": "npm run build:vite",
     "postbuild": "node -e \"const fs=require('fs'); const path=require('path'); const p=path.join(process.cwd(),'.output/public'); if(!fs.existsSync(p)) fs.mkdirSync(p,{recursive:true}); fs.writeFileSync(path.join(p,'index.html'), '<!doctype html><html><head><meta charset=\\\"utf-8\\\"><meta http-equiv=\\\"refresh\\\" content=\\\"0; url=/\\\" /></head><body></body></html>');\"",
     "lint": "eslint .",
     "format": "prettier --write ."

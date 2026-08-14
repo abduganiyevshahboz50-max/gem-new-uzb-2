@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 .output
+.vercel
+.next
+.wrangler
 .vinxi
 .tanstack/**
 .nitro
